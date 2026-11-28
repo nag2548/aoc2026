@@ -17,9 +17,9 @@
     {
       devShells = forAll (pkgs: {
         default = pkgs.mkShell {
-          packages = [
-            (pkgs.python3.withPackages (ps: [ ps.pytest ]))
-            pkgs.uv
+          packages = with pkgs; [
+            python3
+            uv
           ];
         };
       });
