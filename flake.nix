@@ -19,8 +19,6 @@
         default = pkgs.mkShell {
           packages = [
             (pkgs.python3.withPackages (ps: [ ps.pytest ]))
-            pkgs.ruff
-            pkgs.pyright
             pkgs.uv
           ];
         };
