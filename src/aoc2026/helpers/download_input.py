@@ -21,7 +21,7 @@ def download():
         timeout=30,
     ).text
 
-    inputs_folder = Path(__file__).resolve().parents[2] / "inputs"
+    inputs_folder = Path(__file__).resolve().parents[3] / "inputs"
     inputs_folder.mkdir(parents=True, exist_ok=True)
 
     inputs_folder.joinpath(f"day{day:02d}.txt").write_text(
