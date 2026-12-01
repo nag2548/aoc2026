@@ -1,5 +1,12 @@
 # aoc2026
 
+[![CI](https://github.com/nag2548/aoc2026/actions/workflows/ci.yml/badge.svg)](https://github.com/nag2548/aoc2026/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.13-blue?logo=python&logoColor=white)
+[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
+[![Nix](https://img.shields.io/badge/built%20with-nix-5277C3?logo=nixos&logoColor=white)](https://nixos.org/)
+[![pylint](https://img.shields.io/badge/linting-pylint-yellowgreen)](https://github.com/pylint-dev/pylint)
+[![mypy](https://www.mypy-lang.org/static/mypy_badge.svg)](https://mypy-lang.org/)
+
 Solutions for [Advent of Code 2026](https://adventofcode.com/2026), written in Python.
 
 ## Setup
