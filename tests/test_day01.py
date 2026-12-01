@@ -3,8 +3,8 @@ import pytest
 from aoc2026.day01 import part1, part2
 
 
-@pytest.fixture
-def example() -> str:
+@pytest.fixture(name="example")
+def example_fixture() -> str:
     return """57
 57
 55
