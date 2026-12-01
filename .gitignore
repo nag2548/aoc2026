@@ -1,9 +1,15 @@
+# Python-generated files
 __pycache__/
-*.pyc
-.venv/
-.pytest_cache/
-.direnv/
-result
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
 inputs/
+.direnv/
 
 .env
