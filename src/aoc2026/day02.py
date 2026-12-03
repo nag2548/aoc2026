@@ -21,7 +21,7 @@ def part2(input_data: str) -> int:
     fields = ["r", "o", "y", "g", "b", "v"]
     n = len(fields)
 
-    fields_ctr = Counter([*input_data.strip()])
+    fields_ctr = Counter(input_data.strip())
     fields_travelled = 0
     current_field = "r"
     while any(value > 0 for value in fields_ctr.values()):
