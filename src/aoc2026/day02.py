@@ -1,4 +1,5 @@
 from collections import Counter
+from itertools import pairwise
 
 from aoc2026.helpers.file_util import read_input_as_string
 
@@ -6,15 +7,10 @@ from aoc2026.helpers.file_util import read_input_as_string
 def part1(input_data: str) -> int:
     fields = ["r", "o", "y", "g", "b", "v"]
     n = len(fields)
-
-    fields_travelled = 0
-    current_field = "r"
-    for c in input_data.strip():
-        diff = fields.index(c) - fields.index(current_field)
-        fields_travelled += diff if diff > 0 else n + diff
-        current_field = c
-
-    return fields_travelled
+    return sum(
+        (fields.index(c) - fields.index(p)) % n or n
+        for p, c in pairwise("r" + input_data.strip())
+    )
 
 
 def part2(input_data: str) -> int:
@@ -28,8 +24,9 @@ def part2(input_data: str) -> int:
         for i in range(n, 0, -1):
             desired_field_idx = (fields.index(current_field) + i) % n
             if fields_ctr[fields[desired_field_idx]] > 0:
-                diff = desired_field_idx - fields.index(current_field)
-                fields_travelled += diff if diff > 0 else n + diff
+                fields_travelled += (
+                    desired_field_idx - fields.index(current_field)
+                ) % n or n
                 current_field = fields[desired_field_idx]
                 fields_ctr[fields[desired_field_idx]] -= 1
                 break
