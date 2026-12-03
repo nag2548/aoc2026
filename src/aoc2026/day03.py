@@ -2,44 +2,40 @@ from aoc2026.helpers.file_util import read_input_as_string
 
 
 def part1(input_data: str) -> int:
-    max_x, max_y = len(input_data.splitlines()[0]), len(input_data.splitlines())
+    max_len = len(input_data.splitlines())
     trees = {
         (x, y)
         for y, line in enumerate(input_data.splitlines())
         for x, c in enumerate(line)
         if c == "#"
     }
-
-    square_count = 0
-    for x, y in trees:
-        for d in range(1, min(max_x - x, max_y - y)):
-            if (x + d, y) in trees and (x, y + d) in trees and (x + d, y + d) in trees:
-                square_count += 1
-
-    return square_count
+    return sum(
+        1
+        for x, y in trees
+        for d in range(1, min(max_len - x, max_len - y))
+        if (x + d, y) in trees and (x, y + d) in trees and (x + d, y + d) in trees
+    )
 
 
 def part2(input_data: str) -> int:
-    max_x, max_y = len(input_data.splitlines()[0]), len(input_data.splitlines())
+    max_len = len(input_data.splitlines())
     trees = {
         (x, y)
         for y, line in enumerate(input_data.splitlines())
         for x, c in enumerate(line)
         if c == "#"
     }
-
-    square_count = 0
-    for x, y in trees:
-        for d in range(1, min(max_x - x, max_y - y)):
-            for dd in range(max(max_x - x, max_y - y)):
-                if (
-                    (x + d, y + dd) in trees
-                    and (x - dd, y + d) in trees
-                    and (x + d - dd, y + d + dd) in trees
-                ):
-                    square_count += 1
-
-    return square_count
+    return sum(
+        1
+        for x, y in trees
+        for d in range(1, min(max_len - x, max_len - y))
+        for dd in range(min(x, max_len - y - d - 1) + 1)
+        if (
+            (x + d, y + dd) in trees
+            and (x - dd, y + d) in trees
+            and (x + d - dd, y + d + dd) in trees
+        )
+    )
 
 
 if __name__ == "__main__":
