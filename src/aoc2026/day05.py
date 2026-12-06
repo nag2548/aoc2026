@@ -1,5 +1,3 @@
-from itertools import chain, product
-
 from aoc2026.helpers.file_util import read_input_as_string
 
 operations = {
@@ -20,21 +18,12 @@ def part1(input_data: str) -> int:
             for btn_str in input_data.strip().split(" ")
         ]
     ]
-    button_groups = list(
-        chain(
-            product(buttons, repeat=1),
-            product(buttons, repeat=2),
-            product(buttons, repeat=3),
-        )
-    )
 
-    unique_numbers = set()
-    for button_group in button_groups:
-        prev = "0"
-        for operator, btn in button_group:
-            prev = operations[operator](prev, btn)
-        unique_numbers.add(prev)
-
+    unique_numbers = {"0"}
+    for _ in range(3):
+        for n in unique_numbers.copy():
+            for operator, btn in buttons:
+                unique_numbers.add(operations[operator](n, btn))
     return sum(map(int, unique_numbers))
 
 
@@ -48,12 +37,14 @@ def part2(input_data: str) -> int:
     ]
 
     unique_numbers = {"0"}
-    for _ in range(100):
+    new_numbers: set[str] = set()
+    while not new_numbers or not new_numbers.issubset(unique_numbers):
+        unique_numbers |= new_numbers
         for n in unique_numbers.copy():
             for operator, btn in buttons:
                 result = operations[operator](n, btn)
                 if len(result) <= 4:
-                    unique_numbers.add(result)
+                    new_numbers.add(result)
     return sum(map(int, unique_numbers))
 
 
