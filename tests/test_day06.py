@@ -1,6 +1,6 @@
 import pytest
 
-from aoc2026.day06 import part1
+from aoc2026.day06 import part1, part2
 
 
 @pytest.fixture(name="example")
@@ -15,5 +15,12 @@ def example_fixture():
 """
 
 
-def test_day06(example):
+def test_part1(example):
     assert part1(example) == 6
+
+
+def test_part2(example):
+    assert part2(example, "7", {"1": (11, 20), "2": (10, 22), "3": (12, 20)}) == (
+        12,
+        22,
+    )
