@@ -2,8 +2,8 @@ from aoc2026.helpers.file_util import read_input_as_string
 
 operations = {
     "+": lambda prev, btn: prev + btn if prev != "0" else btn,
-    "*": lambda prev, btn: str(int(prev) * int(btn.replace("*", ""))),
-    "/": lambda prev, btn: str(int(prev) // int(btn.replace("/", ""))),
+    "*": lambda prev, btn: str(int(prev) * int(btn.strip("*"))),
+    "/": lambda prev, btn: str(int(prev) // int(btn.strip("/"))),
     "->": lambda prev, btn: prev.replace(btn.split("->")[0], btn.split("->")[1]),
     "oct": lambda prev, _: oct(int(prev))[2:],
     "bksp": lambda prev, _: prev[: len(prev) - 1] if len(prev) > 1 else "0",
@@ -13,10 +13,7 @@ operations = {
 def part1(input_data: str) -> int:
     buttons = [
         (next((key for key in operations if key in btn), "+"), btn)
-        for btn in [
-            btn_str.replace("[", "").replace("]", "")
-            for btn_str in input_data.strip().split(" ")
-        ]
+        for btn in [btn_str.strip("[]") for btn_str in input_data.strip().split(" ")]
     ]
 
     unique_numbers = {"0"}
@@ -30,10 +27,7 @@ def part1(input_data: str) -> int:
 def part2(input_data: str) -> int:
     buttons = [
         (next((key for key in operations if key in btn), "+"), btn)
-        for btn in [
-            btn_str.replace("[", "").replace("]", "")
-            for btn_str in input_data.strip().split(" ")
-        ]
+        for btn in [btn_str.strip("[]") for btn_str in input_data.strip().split(" ")]
     ]
 
     unique_numbers = {"0"}
