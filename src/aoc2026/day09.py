@@ -27,8 +27,15 @@ print_times = {
     "J": 13,
 }
 
+period = {"."}
+ups = {"F", "7", "|"}
+rights = {"7", "J", "-"}
+downs = {"L", "J", "|"}
+lefts = {"F", "L", "-"}
+
 
 def are_compatible(a, b, neighbors: dict[Direction, str]) -> str | None:
+    # pylint: disable=too-many-boolean-expressions,too-many-return-statements
     up, right, down, left = (
         neighbors.get(Direction.UP),
         neighbors.get(Direction.RIGHT),
@@ -38,55 +45,55 @@ def are_compatible(a, b, neighbors: dict[Direction, str]) -> str | None:
     if (
         a[0] is Direction.UP
         and b[0] is Direction.RIGHT
-        and a[1] in {".", "F", "7", "|"}
-        and b[1] in {".", "7", "J", "-"}
-        and left not in {"-", "F", "L"}
+        and a[1] in period | ups
+        and b[1] in period | rights
+        and left not in lefts
         and down not in {"|", "L", "J"}
     ):
         return "L"
-    elif (
+    if (
         a[0] is Direction.UP
         and b[0] is Direction.DOWN
-        and a[1] in {".", "F", "7", "|"}
-        and b[1] in {".", "L", "J", "|"}
-        and left not in {"-", "F", "L"}
-        and right not in {"-", "J", "7"}
+        and a[1] in period | ups
+        and b[1] in period | downs
+        and left not in lefts
+        and right not in rights
     ):
         return "|"
-    elif (
+    if (
         a[0] is Direction.UP
         and b[0] is Direction.LEFT
-        and a[1] in {".", "F", "7", "|"}
-        and b[1] in {".", "F", "L", "-"}
-        and right not in {"-", "J", "7"}
-        and down not in {"|", "L", "J"}
+        and a[1] in period | ups
+        and b[1] in period | lefts
+        and right not in rights
+        and down not in downs
     ):
         return "J"
-    elif (
+    if (
         a[0] is Direction.RIGHT
         and b[0] is Direction.LEFT
-        and a[1] in {".", "J", "7", "-"}
-        and b[1] in {".", "F", "L", "-"}
-        and up not in {"|", "F", "7"}
-        and down not in {"|", "L", "J"}
+        and a[1] in period | rights
+        and b[1] in period | lefts
+        and up not in ups
+        and down not in downs
     ):
         return "-"
-    elif (
+    if (
         a[0] is Direction.RIGHT
         and b[0] is Direction.DOWN
-        and a[1] in {".", "J", "7", "-"}
-        and b[1] in {".", "L", "J", "|"}
-        and up not in {"|", "F", "7"}
-        and left not in {"-", "F", "L"}
+        and a[1] in period | rights
+        and b[1] in period | downs
+        and up not in ups
+        and left not in lefts
     ):
         return "F"
-    elif (
+    if (
         a[0] is Direction.DOWN
         and b[0] is Direction.LEFT
-        and a[1] in {".", "L", "J", "|"}
-        and b[1] in {".", "F", "L", "-"}
-        and up not in {"|", "F", "7"}
-        and right not in {"-", "J", "7"}
+        and a[1] in period | downs
+        and b[1] in period | lefts
+        and up not in ups
+        and right not in rights
     ):
         return "7"
 
@@ -101,7 +108,7 @@ def grid_to_string(grid):
     )
 
 
-def part1(input_data: str) -> str:
+def part1(input_data: str) -> tuple[str, int]:
     fields = {
         (x, y): f
         for y, line in enumerate(input_data.splitlines())
@@ -118,15 +125,17 @@ def part1(input_data: str) -> str:
                     for d in Direction
                     if d.shift(*p) in fields and fields[d.shift(*p)] != "#"
                 }
-                if len(neighbors) > 1:
-                    replacements = set()
-                    for a, b in combinations(neighbors.items(), 2):
-                        replacement = are_compatible(a, b, neighbors)
-                        if replacement:
-                            replacements.add(replacement)
-                    if len(replacements) == 1:
-                        fields[p] = next(iter(replacements))
-                        replaced += 1
+                if len(neighbors) < 2:
+                    continue
+
+                replacements = set()
+                for a, b in combinations(neighbors.items(), 2):
+                    replacement = are_compatible(a, b, neighbors)
+                    if replacement:
+                        replacements.add(replacement)
+                if len(replacements) == 1:
+                    fields[p] = next(iter(replacements))
+                    replaced += 1
 
     print_time = sum(
         (1 + p[1] + p[0] * 1000) * print_times[f]
